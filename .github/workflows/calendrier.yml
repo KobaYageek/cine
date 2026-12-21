@@ -1,0 +1,18 @@
+name: Calendrier cine
+on:
+  schedule:
+    - cron: "17 4 * * *"   # chaque jour, vers 5-6 h en Suisse
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 films.py
+      - run: |
+          git config user.name "robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add sorties.ics
+          git diff --cached --quiet || (git commit -m "Mise à jour" && git push)
